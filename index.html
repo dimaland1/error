@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo App - Test Problems</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Redundant external dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.9/dayjs.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1>Task Manager</h1>
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Rechercher une tâche...">
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Tabs Component -->
+      <div class="tabs-container" id="tabsContainer">
+        <button class="tab-btn active" data-tab="all">Toutes</button>
+        <button class="tab-btn" data-tab="active">Actives</button>
+        <button class="tab-btn" data-tab="completed">Complétées</button>
+      </div>
+
+      <!-- Add Task Form -->
+      <form id="taskForm" class="task-form">
+        <input type="text" id="taskTitle" placeholder="Titre de la tâche" required>
+        <textarea id="taskDescription" placeholder="Description"></textarea>
+
+        <!-- Dropdown Component -->
+        <div class="dropdown" id="categoryDropdown">
+          <button type="button" class="dropdown-toggle">Catégorie</button>
+          <ul class="dropdown-menu">
+            <li data-value="work">Travail</li>
+            <li data-value="personal">Personnel</li>
+            <li data-value="shopping">Courses</li>
+            <li data-value="health">Santé</li>
+            <li data-value="other">Autre</li>
+          </ul>
+        </div>
+
+        <input type="date" id="taskDueDate">
+        <input type="text" id="taskPriority" placeholder="Priorité (1-5)">
+        <button type="submit" class="btn-primary">Ajouter</button>
+      </form>
+
+      <!-- Filter Section -->
+      <div class="filters">
+        <select id="filterCategory">
+          <option value="">Toutes les catégories</option>
+          <option value="work">Travail</option>
+          <option value="personal">Personnel</option>
+          <option value="shopping">Courses</option>
+          <option value="health">Santé</option>
+          <option value="other">Autre</option>
+        </select>
+        <select id="filterPriority">
+          <option value="">Toutes les priorités</option>
+          <option value="1">1 - Très basse</option>
+          <option value="2">2 - Basse</option>
+          <option value="3">3 - Moyenne</option>
+          <option value="4">4 - Haute</option>
+          <option value="5">5 - Très haute</option>
+        </select>
+      </div>
+
+      <!-- Task List -->
+      <ul class="task-list" id="taskList"></ul>
+    </main>
+
+    <!-- Modal Component -->
+    <div class="modal" id="confirmModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalTitle">Confirmation</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="modalMessage">Êtes-vous sûr de vouloir supprimer cette tâche ?</p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="modalCancel">Annuler</button>
+          <button class="btn-danger" id="modalConfirm">Confirmer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Modifier la tâche</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="editTaskId">
+          <input type="text" id="editTaskTitle" placeholder="Titre">
+          <textarea id="editTaskDescription" placeholder="Description"></textarea>
+          <input type="date" id="editTaskDueDate">
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="editCancel">Annuler</button>
+          <button class="btn-primary" id="editSave">Sauvegarder</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
